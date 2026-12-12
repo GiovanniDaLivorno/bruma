@@ -1,5 +1,5 @@
 # Bruma is a local LLM stack for computer with limited resources, e.g., Raspberry Pi 5
-# use streamlit as frontend, llama.cpp as inference engine, and qdrant as vector DB
+# use streamlit as frontend, llama.cpp as inference engine
 
 name: bruma
 
@@ -21,14 +21,15 @@ services:
     depends_on:
       - bruma-ie
     mem_limit: 512m
-    
+    # mem_limit: 640m
+
    
   # 2 llama.cpp server
-  # specify the model file in the command section with one of the below lines
+  # specify the model file in the command section, e.g.
   #   -m /models/qwen2.5-1.5b-instruct-q4_k_m.gguf
   #   -m /models/gemma-3-1b-it_Q4_K_M.gguf
   # if no -m specified, the  model must be specified in the message request
-  # this is a new llama feature, for now I force Qwen
+  # this is a new llama feature, for now I force it
   bruma-ie:
     image: ghcr.io/ggml-org/llama.cpp:server
     container_name: bruma-ie
@@ -38,7 +39,7 @@ services:
     volumes:
       - ./models:/models:ro
     command: >
-      -m /models/qwen2.5-1.5b-instruct-q4_k_m.gguf
+      -m /models/gemma-3-1b-it_Q4_K_M.gguf
       --host 0.0.0.0
       --port 8080
       -t 4
@@ -47,16 +48,3 @@ services:
       -lv 1
       --repeat-penalty 1.5
     mem_limit: 3g
-
-  # 3. Vector DB
-  bruma-db:
-    image: qdrant/qdrant:latest
-    container_name: bruma-db
-    restart: unless-stopped
-    ports:
-      - "127.0.0.1:6333:6333"
-    volumes:
-      - ./qdrant_storage:/qdrant/storage
-    environment:
-      - QDRANT__STORAGE__ON_DISK_PAYLOAD=true
-    mem_limit: 1536m

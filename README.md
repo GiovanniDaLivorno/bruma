@@ -12,7 +12,7 @@ Successfully tested on Raspberry Pi 5 with qwen2.5 1.5b and gemma 3 1b
 
 - clone this repo
 - create a models folder in project root 
-  ```s
+  ```sh
   mkdir models
   ```
 - download the model file and copy in models folder, I've used both
