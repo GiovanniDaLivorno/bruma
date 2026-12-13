@@ -28,10 +28,11 @@ Successfully tested on
   - qwen2.5 1.5b 
   - gemma 3 1b
 - performances ~5 token / second
+- used CPU pptimized image: ```llama.cpp:server```
 
 ## AMD64 (intel)
 
-infrastructure preparation:
+### infrastructure preparation
 - GPU driver installation: NVIDIA 580 series from Debian 12 repo
   Last LTS supporting Pascal; security updates until 2028
 - Fixed DKMS (dkms status → installed for kernel 6.12.121+deb13-amd64)
@@ -40,6 +41,7 @@ infrastructure preparation:
     modeset=1,
   - then update-initramfs -u.
   - move to docker-ce (from docker.io)
+- use CUDA-optimized image: ```lama.cpp:server-cuda```          
 
 
 ### runtime stack
